@@ -1,10 +1,10 @@
 // Increment this release and APP_VERSION in index.html for every deployment.
-const APP_VERSION = '1.1.0';
-const CACHE = 'bitter-edit-v2';
+const APP_VERSION = '1.2.0';
+const CACHE = 'bitter-edit-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))
-    .then(() => self.skipWaiting())); // Migration from v1, which did not support update messages.
+    );
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
