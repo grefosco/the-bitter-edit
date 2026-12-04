@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "The Bitter Edit",
+  "short_name": "Bitter Edit",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141b19",
+  "theme_color": "#141b19",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
