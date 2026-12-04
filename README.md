@@ -23,6 +23,10 @@ Open the published HTTPS address in **Safari**, use Share → **Add to Home Scre
 
 ## Updating
 
-Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.2.1`, cache `bitter-edit-v4`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
+Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.3.0`, cache `bitter-edit-v5`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
 
 The inventory is based on published menu information, **not real-time bar stock confirmation**. Verify off-menu availability and cross-bar ingredient sharing with the bartenders.
+
+## Display conventions
+
+Cocktail ratios are explicitly specified only for easy-to-explain recipes (such as Negroni 1:1:1, Boulevardier 1.5:1:1 and Black Manhattan 2:1). Measurements in ml and oz remain authoritative. The header displays the running service-worker version when available, including while offline; the Overview update panel retains its update controls.
