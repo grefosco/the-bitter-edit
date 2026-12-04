@@ -23,6 +23,6 @@ Open the published HTTPS address in **Safari**, use Share → **Add to Home Scre
 
 ## Updating
 
-Make recipe and design edits in `index.html`. **Increment the cache name in `sw.js`** (e.g. `bitter-edit-v2`) whenever any cached file changes. After deploying, visit the app online and close/reopen it to activate the updated version.
+Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.1.0`, cache `bitter-edit-v2`. For subsequent versions, remove the one-time migration `self.skipWaiting()` from the service worker install handler so users can choose when to activate a downloaded update. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
 
 The inventory is based on published menu information, **not real-time bar stock confirmation**. Verify off-menu availability and cross-bar ingredient sharing with the bartenders.
