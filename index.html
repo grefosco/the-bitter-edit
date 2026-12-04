@@ -5,8 +5,8 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>header{padding-top:calc(24px + env(safe-area-inset-top))}#offline-status{font-size:12px;color:#a9b9ae;padding:8px 0}</style></head><body><main><header><div class="eyebrow">Playa Mujeres · Personal bar companion</div><h1>The Bitter Edit</h1><p class="muted">A field guide to drinking well at SLS.</p></header>
-<section id="overview"><h2>Start here</h2><div class="panel"><div class="eyebrow">The brief</div><h3>Less fruit. More character.</h3><p><b>Flavor:</b> dry, bitter, herbal, earthy, smoky, botanical, spirit-forward.</p><p><b>Seek:</b> rye, mezcal, gin, Cynar, Averna, Chartreuse, Campari, Punt e Mes.</p><p><b>Avoid:</b> excess syrup, tropical juices, sweet mixers.</p><p><b>Exceptions:</b> fresh citrus for balance; minimal sweetener in an Old Fashioned.</p><p><b>Priority:</b> precise measurements, good dilution and interesting modifiers over expensive labels.</p></div><h2>Where to start</h2><div id="priorities"></div><div class="panel note">Menu evidence from the earlier resort review, not a live stock check. Confirm off-menu inclusion, premium charges and cross-bar access. Choose drinks across the stay, not as a checklist.</div></section>
+<style>header{padding-top:calc(24px + env(safe-area-inset-top))}#offline-status{font-size:12px;color:#a9b9ae;padding:8px 0}.app-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.app-version-row strong{color:var(--gold)}.update-panel button{border-color:var(--gold);color:var(--gold);font-weight:600}.update-panel button:disabled{opacity:.55;cursor:default}</style></head><body><main><header><div class="eyebrow">Playa Mujeres · Personal bar companion</div><h1>The Bitter Edit</h1><p class="muted">A field guide to drinking well at SLS.</p></header>
+<section id="overview"><h2>Start here</h2><div class="panel"><div class="eyebrow">The brief</div><h3>Less fruit. More character.</h3><p><b>Flavor:</b> dry, bitter, herbal, earthy, smoky, botanical, spirit-forward.</p><p><b>Seek:</b> rye, mezcal, gin, Cynar, Averna, Chartreuse, Campari, Punt e Mes.</p><p><b>Avoid:</b> excess syrup, tropical juices, sweet mixers.</p><p><b>Exceptions:</b> fresh citrus for balance; minimal sweetener in an Old Fashioned.</p><p><b>Priority:</b> precise measurements, good dilution and interesting modifiers over expensive labels.</p></div><div class="panel update-panel"><div class="eyebrow">App &amp; offline</div><div class="app-version-row"><span>Installed version</span><strong id="app-version">v1.1.0</strong></div><p class="note" id="update-status" role="status" aria-live="polite">Checking offline support…</p><button id="check-updates" type="button" class="show">↻ Check for updates</button><p class="note">When online, check for a new release. Once installed, the updated menu stays available offline.</p></div><h2>Where to start</h2><div id="priorities"></div><div class="panel note">Menu evidence from the earlier resort review, not a live stock check. Confirm off-menu inclusion, premium charges and cross-bar access. Choose drinks across the stay, not as a checklist.</div></section>
 <section id="discovery" hidden><h2>Discovery menu</h2><p class="muted">Modern classics, adaptations and house signatures.</p><div class="controls"><input id="searchD" placeholder="Search cocktail or ingredient"><select id="filterD"></select></div><div id="listD"></div></section>
 <section id="classics" hidden><h2>The classics</h2><p class="muted">Reliable orders, with dry variations and substitutions.</p><div class="controls"><input id="searchC" placeholder="Search classics"><select id="filterC"></select></div><div id="listC"></div></section>
 <section id="guide" hidden><h2>Talk to the bartender</h2><div class="panel"><p>Me gustan los cócteles secos, amargos, herbales y con protagonismo del destilado. Prefiero evitar los jugos de frutas y el exceso de jarabe. ¿Podría preparar un cóctel fuera de la carta?</p><small>I like dry, bitter, herbal, spirit-forward cocktails. I prefer to avoid fruit juices and excess syrup. Could you make an off-menu cocktail?</small></div><div class="panel" id="phrases"></div><h2>Ask first</h2><div class="panel" id="checks"></div></section>
@@ -26,14 +26,129 @@ $('priorities').innerHTML=bars.map((b,i)=>'<div class="panel"><div class="eyebro
 const phrases=[['Dry / bitter / herbal','Seco / amargo / herbal'],['Spirit-forward','Con protagonismo del destilado'],['Not too sweet','No muy dulce'],['No extra syrup','Sin jarabe adicional'],['No fruit juice','Sin jugo de frutas'],['Fresh citrus only if needed','Cítricos frescos solo si hacen falta'],['Stir, do not shake','Mezclar con hielo, no agitar'],['Serve up, in a chilled glass','Servir sin hielo en copa fría'],['On a large ice cube','Sobre un cubo grande de hielo'],['Orange / lemon peel','Piel de naranja / limón'],['A dash of bitters','Un golpe de amargo'],['Could you use these exact proportions?','¿Podría usar estas proporciones exactas?'],['Is this included in all-inclusive?','¿Está incluido en el todo incluido?']];$('phrases').innerHTML=phrases.map(p=>'<div class="phrase"><b>'+p[0]+'</b>'+p[1]+'</div>').join('');
 const checks=['Which rye whiskey do you have? / ¿Qué whisky de centeno tienen?','Other mezcals? / ¿Tienen otros mezcales?','Bénédictine, Fernet or Nonino? / ¿Tienen Bénédictine, Fernet o Nonino?','Orange or Peychaud’s bitters? / ¿Tienen amargo de naranja o Peychaud’s?','Can you get bottles from other bars? / ¿Pueden traer botellas de otros bares?','Are custom drinks included? / ¿Los cócteles fuera de carta están incluidos?'];$('checks').innerHTML=checks.map(x=>'<p>'+x+'</p>').join('');
 </script><script>
-const offlineStatus=document.createElement('div');
-offlineStatus.id='offline-status';
-offlineStatus.setAttribute('role','status');
-offlineStatus.textContent='Preparing offline access…';
-(document.querySelector('header')||document.querySelector('main')||document.body).appendChild(offlineStatus);
-if ('serviceWorker' in navigator && window.isSecureContext) {
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
- offlineStatus.textContent='✓ Offline ready — available without internet';
- }).catch(()=>{offlineStatus.textContent='Offline setup failed — reload while online';});
-} else {offlineStatus.textContent='Offline setup requires HTTPS hosting';}
+/* Update controls use the service worker lifecycle; no network request is needed to read the installed version. */
+(function () {
+  const BUNDLED_VERSION = '1.1.0';
+  const status = document.getElementById('update-status');
+  const version = document.getElementById('app-version');
+  const button = document.getElementById('check-updates');
+  const offlineStatus = document.createElement('div');
+  offlineStatus.id = 'offline-status';
+  offlineStatus.setAttribute('role', 'status');
+  (document.querySelector('header') || document.body).appendChild(offlineStatus);
+  version.textContent = 'v' + BUNDLED_VERSION;
+
+  let registration = null;
+  let readyUpdate = null;
+  let busy = false;
+  let reloading = false;
+
+  function note(message) { status.textContent = message; }
+  function refreshButton() {
+    button.disabled = busy || !('serviceWorker' in navigator);
+    button.textContent = readyUpdate ? '↻ Install available update' : (busy ? 'Checking…' : '↻ Check for updates');
+  }
+  function offerUpdate(worker) {
+    if (!worker || !navigator.serviceWorker.controller) return;
+    readyUpdate = worker;
+    busy = false;
+    note('New version ready. Tap Install available update to apply it.');
+    refreshButton();
+  }
+  function observeInstalling(worker) {
+    if (!worker) return;
+    if (worker.state === 'installed') { offerUpdate(registration.waiting || worker); return; }
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed') offerUpdate(registration.waiting || worker);
+    });
+  }
+  function showOfflineState() {
+    offlineStatus.textContent = navigator.onLine
+      ? '✓ Offline access configured — test in airplane mode'
+      : '✓ You are offline — cached app is available';
+  }
+  async function installedWorkerVersion() {
+    const worker = navigator.serviceWorker.controller || registration?.active;
+    if (!worker) return;
+    return new Promise(resolve => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => resolve(), 1200); // Older service workers don't support version messages.
+      channel.port1.onmessage = event => {
+        clearTimeout(timer);
+        if (event.data?.type === 'VERSION' && event.data.version) version.textContent = 'v' + event.data.version;
+        resolve();
+      };
+      try { worker.postMessage({type:'GET_VERSION'}, [channel.port2]); }
+      catch (_) { clearTimeout(timer); resolve(); }
+    });
+  }
+  navigator.serviceWorker?.addEventListener('controllerchange', () => {
+    if (reloading) return;
+    reloading = true;
+    location.reload(); // Load the newly activated worker's cached release.
+  });
+
+  async function checkForUpdates() {
+    if (!registration || busy) return;
+    if (!navigator.onLine) { note('Offline. Connect to Wi-Fi or mobile data to check for updates.'); return; }
+    if (readyUpdate || registration.waiting) {
+      const waiting = readyUpdate || registration.waiting;
+      readyUpdate = waiting;
+      note('Installing update…');
+      busy = true;
+      refreshButton();
+      waiting.postMessage({type:'SKIP_WAITING'});
+      return;
+    }
+    busy = true;
+    note('Checking GitHub Pages for a new version…');
+    refreshButton();
+    let found = false;
+    const onFound = () => {
+      found = true;
+      if (registration.installing) observeInstalling(registration.installing);
+    };
+    registration.addEventListener('updatefound', onFound);
+    try {
+      await registration.update();
+      if (registration.waiting) offerUpdate(registration.waiting);
+      else if (registration.installing) {
+        observeInstalling(registration.installing);
+        note('Downloading the latest app version…');
+      } else if (!found) note('You’re up to date (v' + BUNDLED_VERSION + ').');
+    } catch (error) {
+      note('Could not check for updates. The downloaded app remains available offline.');
+    } finally {
+      registration.removeEventListener('updatefound', onFound);
+      busy = false;
+      refreshButton();
+    }
+  }
+
+  button.addEventListener('click', checkForUpdates);
+  window.addEventListener('online', showOfflineState);
+  window.addEventListener('offline', showOfflineState);
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) {
+    offlineStatus.textContent = 'Offline installation requires HTTPS and service worker support.';
+    note('Update checking is unavailable in this browser.');
+    button.disabled = true;
+    return;
+  }
+  navigator.serviceWorker.register('./sw.js').then(async reg => {
+    registration = reg;
+    await navigator.serviceWorker.ready;
+    showOfflineState();
+    note('Ready to check for updates.');
+    await installedWorkerVersion();
+    if (reg.waiting) offerUpdate(reg.waiting);
+    else if (reg.installing) observeInstalling(reg.installing);
+    reg.addEventListener('updatefound', () => observeInstalling(reg.installing));
+    refreshButton();
+  }).catch(() => {
+    offlineStatus.textContent = 'Offline setup failed — reconnect and reload.';
+    note('Could not initialize update checking.');
+    button.disabled = true;
+  });
+  refreshButton();
+})();
 </script></body></html>
