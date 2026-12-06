@@ -23,7 +23,7 @@ Open the published HTTPS address in **Safari**, use Share → **Add to Home Scre
 
 ## Updating
 
-Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.4.1`, cache `bitter-edit-v7`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
+Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.5.0`, cache `bitter-edit-v8`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
 
 The inventory is based on published menu information, **not real-time bar stock confirmation**. Verify off-menu availability and cross-bar ingredient sharing with the bartenders.
 
@@ -41,3 +41,7 @@ Cocktail ratios are explicitly specified only for easy-to-explain recipes (such 
 ### v1.4.1 follow-up
 
 Updated the Smoke & Mirrors recommendation to avoid cacao and absinthe signatures and expanded bilingual bartender guidance with the user's flavor exclusions.
+
+## v1.5.0 — Non-gin Chartreuse cocktails
+
+Added Greenpoint, Final Ward, a whiskey-forward Tipperary, and an experimental Reposado & Chartreuse Martini to Discovery. All four clearly disclose cross-bar ingredient requirements; unconfirmed orange bitters and potentially anise-like Chartreuse notes are flagged. Existing filters work automatically from ingredients and flavor tags.
