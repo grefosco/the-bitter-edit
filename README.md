@@ -23,7 +23,7 @@ Open the published HTTPS address in **Safari**, use Share → **Add to Home Scre
 
 ## Updating
 
-Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.4.0`, cache `bitter-edit-v6`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
+Make recipe and design edits in `index.html`. **Increment both `BUNDLED_VERSION` in `index.html` and `APP_VERSION` and `CACHE` in `sw.js`** whenever cached files change. Current version: `1.4.1`, cache `bitter-edit-v7`. After GitHub Pages deploys, open Overview → Check for updates. Tap Install available update when prompted. The app reloads under the new service worker; confirm offline access in airplane mode.
 
 The inventory is based on published menu information, **not real-time bar stock confirmation**. Verify off-menu availability and cross-bar ingredient sharing with the bartenders.
 
@@ -37,3 +37,7 @@ Cocktail ratios are explicitly specified only for easy-to-explain recipes (such 
 - Removed cacao-forward cocktails, the absinthe-led Sazerac and Improved Whiskey Cocktail, Cynar Highball, and soda-based Americano.
 - Added exploratory spirit swaps including mezcal, tequila, aged rum and cachaça. **Cachaça is not confirmed** in published resort inventories; cross-bar combinations need verification.
 - Both cocktail sections support simultaneous search and filtering by bar, base spirit and sensory notes.
+
+### v1.4.1 follow-up
+
+Updated the Smoke & Mirrors recommendation to avoid cacao and absinthe signatures and expanded bilingual bartender guidance with the user's flavor exclusions.
